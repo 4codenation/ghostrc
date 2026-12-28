@@ -1,111 +1,87 @@
 <div align="center">
-    <img src="public/images/grc.svg" width="200px" />
+  <img src="public/images/grc.svg" width="180" alt="ghostrc logo" />
+  <h1>ghostrc</h1>
+  <p><strong>Write Freely. Format Beautifully.</strong></p>
+  <p>A configurable, multi-language code formatter written in Rust.</p>
+  <a href="https://github.com/MatrixTM26/ghostrc/actions/workflows/ci.yml"><img src="https://github.com/MatrixTM26/ghostrc/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </div>
 
-<div align="center">
-  <h2>ghostrc</h2>
-</div>
-
-<p align="center">
-  <strong>Write Freely. Format Beautifully.</strong>
-  <br>
-  An All-in-One Code Formatter for Your Favorite Programming Languages.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square" alt="Project Status" />
-</p>
-
----
-
-## About
-
-**ghostrc** is an all-in-one code formatting tool designed to make your development workflow cleaner, simpler, and more consistent.
-
-Built with the idea that every line matters, ghostrc brings multiple programming languages and formatting capabilities together in one place.
-
-No more messy code. No unnecessary complexity. Just clean, readable, and beautifully formatted source code.
+ghostrc (the `GhostFormatter` CLI) formats files and directories using built-in language profiles and an optional `.ghostrc.json` configuration. It is under active development; formatting behavior and language coverage may evolve.
 
 ## Features
 
-- **Multi-Language Support** — Format your favorite programming languages in one tool.
-- **Consistent Formatting** — Maintain clean and readable code across projects.
-- **Developer Friendly** — Designed for a straightforward development workflow.
-- **Flexible Configuration** — Customize formatting behavior to match your coding style.
-- **Fast & Lightweight** — Keep your formatting workflow simple and efficient.
+- Format individual files, recursively discovered directories, or standard input.
+- Preview formatted output, write changes in place, or check formatting in CI.
+- Configure indentation, whitespace, language profiles, and ignored paths.
+- Run file formatting in parallel.
 
-## Supported Languages
+## Supported languages
 
-Language support is continuously evolving.
+The default configuration currently includes:
 
-| Language    | Support |
-| ----------- | ------- |
-| Java        | Planned |
-| JavaScript  | Planned |
-| TypeScript  | Planned |
-| Python      | Planned |
-| C / C++ /C# | Planned |
-| HTML / CSS  | Planned |
-| JSON        | Planned |
-| PHP         | Planned |
-| Go          | Planned |
-| Rust        | Planned |
+| Group | Languages |
+| --- | --- |
+| Curly-brace and markup | C, C++, Objective-C, C#, Java, Rust, Go, JavaScript, JSX, TypeScript, TSX, Kotlin, Swift, Dart, Scala, Groovy, PHP, Zig, Protocol Buffers, CSS, SCSS/Less, JSON/JSONC, HTML/Vue, XML |
+| Other formats | Python, Shell, YAML, Markdown, TOML, SQL, Lua, Ruby, Makefile, Dockerfile, PowerShell, Properties/INI |
 
-> **Note:** Update this table according to the actual implementation.
+This describes configured profiles, not a guarantee of complete language parsing or compatibility with every language feature. See [`Resources/DefaultConfiguration.json`](Resources/DefaultConfiguration.json) for file extensions and profile settings.
 
-## Installation
+## Requirements
 
-Clone the repository:
+- Rust stable toolchain and Cargo.
 
-```bash
+## Build
+
+```sh
 git clone https://github.com/MatrixTM26/ghostrc.git
 cd ghostrc
+cargo build --release
 ```
 
-Follow the installation instructions for your environment.
+The executable is written to `target/release/GhostFormatter` (`GhostFormatter.exe` on Windows). You can also run it directly with `cargo run -- <options>`.
 
 ## Usage
 
-Display the available commands and options:
+```sh
+# Show help or list configured languages
+cargo run -- --Help
+cargo run -- --Languages
 
-```bash
-ghostrc --help
+# Print formatted output without modifying the input file
+cargo run -- path/to/file.rs
+
+# Format files in place, or check them in CI
+cargo run -- --Write path/to/file.rs path/to/source/
+cargo run -- --Check path/to/source/
+
+# Format stdin according to the supplied filename's language
+cat path/to/file.rs | cargo run -- --StandardInput file.rs
+
+# Create the default .ghostrc.json in a directory without an existing config
+cargo run -- --Initialize
 ```
 
-More usage examples and configuration documentation will be available soon.
+`--Write` and `--Check` cannot be used together. Exit codes are `0` for success, `1` when `--Check` finds files that need formatting, and `2` for errors. Without either option, formatted output is written to standard output. Run `cargo run -- --Help` for the complete option list.
 
-## Philosophy
+## Configuration
 
-We believe code formatting should never interrupt creativity.
-Write code the way you love. Let ghostrc take care of the consistency.
+ghostrc discovers `.ghostrc` or `.ghostrc.json` from the input directory and its ancestors. Use `--Configuration <file>` to select a configuration explicitly. The default configuration is embedded in the program; a project config overrides the options it specifies. Start with `cargo run -- --Initialize` and see the [configuration guide](docs/CONFIGURATION.md) for available settings and examples.
 
-> _Every Line Matters. Every Format Counts._
+## Project layout
+
+```text
+.
+├── .github/       Issue/PR templates, automation, and CI
+├── docs/          Contributor and configuration guides
+├── Resources/     Built-in configuration and CLI help text
+├── src/           Rust implementation
+└── public/images/ Project artwork
+```
 
 ## Contributing
 
-Contributions, suggestions, bug reports, and feature requests are welcome.
-Feel free to open an issue or submit a pull request.
+Bug reports, feature requests, and pull requests are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request. By participating, you agree to follow the [Code of Conduct](CODE-OF-CONDUCT.md).
 
----
+## License
 
-<p align="center">
-  <strong>ghostrc</strong>
-  <br>
-  Your Code. Your Rules. Your Ghost.
-</p>
-
----
-
-<p align="center">
-    &copy;
-    Copyright 2023-2026
-    <a href="https://github.com/MatrixTM26">@MatrixTM26</a>
-    &nbsp;
-    &middot;
-    &nbsp;
-    All right reserved.
-    <br>
-    Licensed under
-    &nbsp;
-    <a href="./LICENSE">AGPL-V3</a>
-</p>
+ghostrc is distributed under the [GNU Affero General Public License v3.0](LICENSE).
