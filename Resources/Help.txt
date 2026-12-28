@@ -1,0 +1,21 @@
+GhostFormatter - All In One Code Formatter
+
+Usage:
+    GhostFormatter [Options] <Files Or Directories>
+
+Options:
+    --Write                       Format Files In Place
+    --Check                       Exit With Code 1 When A File Needs Formatting
+    --Configuration <File>        Use A Specific Configuration File
+    --StandardInput <FileName>    Format Standard Input Using The Language Of FileName
+    --Initialize                  Create .ghostrc.json In The Current Directory
+    --Languages                   List Supported Languages
+    --Verbose                     Show Unchanged Files
+    --Debug                       Show Language And Engine For Every File
+    --Version                     Show Version
+    --Help                        Show This Help
+
+Exit Codes:
+    0    Success
+    1    Files Need Formatting
+    2    Error
