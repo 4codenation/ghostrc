@@ -1,36 +1,36 @@
 <div align="center">
-  <img src="public/images/grc.svg" width="180" alt="ghostrc logo" />
+  <img src="public/images/grc.svg" width="160" alt="ghostrc logo">
+
   <h1>ghostrc</h1>
   <p><strong>Write Freely. Format Beautifully.</strong></p>
   <p>A configurable, multi-language code formatter written in Rust.</p>
-  <a href="https://github.com/MatrixTM26/ghostrc/actions/workflows/ci.yml"><img src="https://github.com/MatrixTM26/ghostrc/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+
+  <a href="https://github.com/MatrixTM26/ghostrc/actions/workflows/ci.yml">
+    <img src="https://github.com/MatrixTM26/ghostrc/actions/workflows/ci.yml/badge.svg" alt="CI status">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="AGPL-3.0 license">
+  </a>
 </div>
 
-ghostrc (the `GhostFormatter` CLI) formats files and directories using built-in language profiles and an optional `.ghostrc.json` configuration. It is under active development; formatting behavior and language coverage may evolve.
+<br>
 
-## Features
+ghostrc (`GhostFormatter`) brings everyday formatting tasks into one small CLI. Format a file, check a whole project in CI, or tune language profiles with a `.ghostrc.json` configuration.
 
-- Format individual files, recursively discovered directories, or standard input.
-- Preview formatted output, write changes in place, or check formatting in CI.
-- Configure indentation, whitespace, language profiles, and ignored paths.
-- Run file formatting in parallel.
+> **Early development:** ghostrc is actively evolving. Language profiles are configurable formatter rules—not a promise of complete parsing or compatibility with every language feature.
 
-## Supported languages
+## Why ghostrc?
 
-The default configuration currently includes:
-
-| Group | Languages |
+| Strength | What it means |
 | --- | --- |
-| Curly-brace and markup | C, C++, Objective-C, C#, Java, Rust, Go, JavaScript, JSX, TypeScript, TSX, Kotlin, Swift, Dart, Scala, Groovy, PHP, Zig, Protocol Buffers, CSS, SCSS/Less, JSON/JSONC, HTML/Vue, XML |
-| Other formats | Python, Shell, YAML, Markdown, TOML, SQL, Lua, Ruby, Makefile, Dockerfile, PowerShell, Properties/INI |
+| **One CLI, many formats** | Work across source code, markup, configuration, and text formats. |
+| **Fits your workflow** | Preview output, write changes in place, or check formatting without modifying files. |
+| **Made to customize** | Override shared style options or individual language profiles. |
+| **Ready for larger trees** | Discover files recursively, respect ignore settings, and process files in parallel. |
 
-This describes configured profiles, not a guarantee of complete language parsing or compatibility with every language feature. See [`Resources/DefaultConfiguration.json`](Resources/DefaultConfiguration.json) for file extensions and profile settings.
+## Get started
 
-## Requirements
-
-- Rust stable toolchain and Cargo.
-
-## Build
+You'll need the [Rust stable toolchain](https://www.rust-lang.org/tools/install) and Cargo.
 
 ```sh
 git clone https://github.com/MatrixTM26/ghostrc.git
@@ -38,50 +38,96 @@ cd ghostrc
 cargo build --release
 ```
 
-The executable is written to `target/release/GhostFormatter` (`GhostFormatter.exe` on Windows). You can also run it directly with `cargo run -- <options>`.
+The executable is at `target/release/GhostFormatter` (`GhostFormatter.exe` on Windows). During development, run it with `cargo run -- <options>`.
 
-## Usage
+## Use it
 
 ```sh
-# Show help or list configured languages
+# See available options and configured language profiles
 cargo run -- --Help
 cargo run -- --Languages
 
-# Print formatted output without modifying the input file
+# Preview formatted output; the source file is left untouched
 cargo run -- path/to/file.rs
 
-# Format files in place, or check them in CI
+# Format files in place
 cargo run -- --Write path/to/file.rs path/to/source/
+
+# Check formatting in a CI job (exit code 1 means formatting is needed)
 cargo run -- --Check path/to/source/
 
-# Format stdin according to the supplied filename's language
+# Format stdin using the language profile for the given filename
 cat path/to/file.rs | cargo run -- --StandardInput file.rs
+```
 
-# Create the default .ghostrc.json in a directory without an existing config
+Without `--Write` or `--Check`, formatted content is sent to standard output. `--Write` and `--Check` cannot be combined.
+
+<details>
+<summary><strong>CLI options and exit codes</strong></summary>
+
+| Option | What it does |
+| --- | --- |
+| `--Write` | Format files in place. |
+| `--Check` | Report files needing formatting; exit with `1` if any do. |
+| `--Configuration <file>` | Load a specific configuration file. |
+| `--StandardInput <file>` | Format standard input using the language of the supplied filename. |
+| `--Initialize` | Create `.ghostrc.json` in the current directory; refuses to overwrite an existing config. |
+| `--Languages` | List configured language profiles. |
+| `--Verbose` | Also show unchanged files. |
+| `--Debug` | Show the language and formatter engine selected for each file. |
+| `--Version` | Print the program version. |
+| `--Help` | Print usage information. |
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Success; no formatting changes are needed when checking. |
+| `1` | `--Check` found files that need formatting. |
+| `2` | An error occurred. |
+
+</details>
+
+## Language profiles
+
+The built-in configuration currently includes these profiles:
+
+| Category | Profiles |
+| --- | --- |
+| Systems & application languages | C, C++, Objective-C, C#, Java, Rust, Go, Kotlin, Swift, Dart, Scala, Groovy, PHP, Zig |
+| Web & markup | JavaScript, JSX, TypeScript, TSX, CSS, SCSS, Less, HTML, Vue, XML |
+| Data & configuration | JSON, JSONC, Protocol Buffers, YAML, TOML, Properties, INI, CONF, CFG |
+| Scripts & text | Python, Shell, Markdown, SQL, Lua, Ruby, Makefile, Dockerfile, PowerShell |
+
+The exact extensions and profile rules are listed in [`Resources/DefaultConfiguration.json`](Resources/DefaultConfiguration.json). Check the active configuration with `cargo run -- --Languages`.
+
+## Make it yours
+
+Create a starter config in a directory that doesn't already contain `.ghostrc` or `.ghostrc.json`:
+
+```sh
 cargo run -- --Initialize
 ```
 
-`--Write` and `--Check` cannot be used together. Exit codes are `0` for success, `1` when `--Check` finds files that need formatting, and `2` for errors. Without either option, formatted output is written to standard output. Run `cargo run -- --Help` for the complete option list.
+Then customize the generated `.ghostrc.json`, or start with a small override:
 
-## Configuration
-
-ghostrc discovers `.ghostrc` or `.ghostrc.json` from the input directory and its ancestors. Use `--Configuration <file>` to select a configuration explicitly. The default configuration is embedded in the program; a project config overrides the options it specifies. Start with `cargo run -- --Initialize` and see the [configuration guide](docs/CONFIGURATION.md) for available settings and examples.
-
-## Project layout
-
-```text
-.
-├── .github/       Issue/PR templates, automation, and CI
-├── docs/          Contributor and configuration guides
-├── Resources/     Built-in configuration and CLI help text
-├── src/           Rust implementation
-└── public/images/ Project artwork
+```json
+{
+  "IndentSize": 2,
+  "UseTabs": false,
+  "PrintWidth": 100,
+  "Languages": {
+    "Python": {
+      "IndentSize": 4
+    }
+  }
+}
 ```
+
+ghostrc searches the input directory and its ancestors for `.ghostrc` or `.ghostrc.json`. Pass `--Configuration <file>` to select a config explicitly. User settings override built-in defaults; a language-specific value overrides the corresponding shared option. See the [configuration guide](docs/CONFIGURATION.md) for details.
 
 ## Contributing
 
-Bug reports, feature requests, and pull requests are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request. By participating, you agree to follow the [Code of Conduct](CODE-OF-CONDUCT.md).
+Issues, ideas, and pull requests are welcome. Start with the [contributor guide](CONTRIBUTING.md), and please follow our [Code of Conduct](CODE-OF-CONDUCT.md).
 
 ## License
 
-ghostrc is distributed under the [GNU Affero General Public License v3.0](LICENSE).
+Licensed under the [GNU Affero General Public License v3.0](LICENSE).
