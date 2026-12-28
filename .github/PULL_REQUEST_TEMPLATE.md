@@ -1,18 +1,16 @@
 ## Summary
 
-<!-- Describe the change and why it is needed. -->
+<!-- What does this change do, and why? -->
 
 ## Changes
 
-<!-- List the main changes. -->
+<!-- List the important changes. -->
 
 ## Validation
 
-- [ ] Relevant tests or checks were run (describe below).
-- [ ] No secrets, sensitive data, or unauthorized test artifacts are included.
-- [ ] The change is limited to authorized and lawful security testing.
-
-Checks performed:
+- [ ] `cargo check --all-targets`
+- [ ] `cargo test --all-targets`
+- [ ] Documentation or configuration examples were checked, if applicable.
 
 ## Related issues
 
