@@ -1,25 +1,24 @@
 # Contributing
 
-Thanks for helping improve ghostrc. For substantial changes, open an issue first to discuss the approach. Keep pull requests focused and explain user-visible behavior changes.
+Contributions are welcome when they are relevant to the project and respectful of its users and maintainers.
 
-## Development setup
+## Before You Contribute
 
-Install the stable Rust toolchain, then clone the repository and run the project checks:
+- Check existing issues and pull requests to avoid duplicate work.
+- For a substantial change, open an issue first to discuss scope.
+- Never include credentials, private data, or other sensitive information.
 
-```sh
-git clone https://github.com/MatrixTM26/ghostrc.git
-cd ghostrc
-cargo check --all-targets
-cargo test --all-targets
-```
+## Submitting Changes
 
-The GitHub Actions workflow runs these checks for pushes and pull requests. Add focused tests when changing formatter behavior.
+- Keep each change focused and explain its purpose.
+- Update relevant documentation and tests when applicable.
+- Run the checks appropriate to the affected files and report what you ran.
+- In a pull request, summarize the change, note any compatibility impact, and link related issues.
 
-## Pull requests
+## Reporting Security Issues
 
-1. Create a branch for your change.
-2. Update relevant documentation, examples, or the default configuration.
-3. Run the checks above and include the results in the pull request.
-4. Use the pull request template and link any related issue.
+Do not disclose suspected vulnerabilities in public issues or pull requests. Follow the private reporting instructions in `SECURITY.md`.
 
-Please do not include generated build output from `target/`. By contributing, you agree to follow the [Code of Conduct](CODE-OF-CONDUCT.md).
+## Contact
+
+For general contribution questions, contact the maintainers at [COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com).

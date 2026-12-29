@@ -1,11 +1,11 @@
 # Security Policy
 
-## Supported versions
+## Reporting a Vulnerability
 
-Only the latest version of ghostrc is supported with security fixes. Older versions and forks may not receive updates.
+Please report suspected security vulnerabilities privately rather than through public issues, discussions, or pull requests. Use GitHub's private vulnerability reporting feature for this repository when available, or contact the maintainers at [COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com).
 
-## Reporting a vulnerability
+Include the affected release or commit, relevant environment details, the potential impact, and a concise description sufficient to assess the report. Do not include real credentials, private data, or details about systems you do not own or have explicit authorization to test.
 
-Please do not report security vulnerabilities in public issues or pull requests. Use [GitHub's private vulnerability reporting page](https://github.com/MatrixTM26/ghostrc/security/advisories/new). If private reporting is unavailable, contact the maintainer through the [MatrixTM26 GitHub profile](https://github.com/MatrixTM26) and request a private reporting channel.
+## Response
 
-Include the affected version or commit, steps to reproduce, and any relevant impact. Avoid sharing exploit details publicly until a fix or mitigation is available. The maintainers will acknowledge and assess reports as soon as practical; no fixed response or remediation timeline is guaranteed.
+The maintainers will review reports and coordinate any investigation, fix, and disclosure with the reporter as practical. Response and remediation timing depends on severity, reproducibility, and project capacity. Please allow time for a fix before sharing vulnerability details publicly.

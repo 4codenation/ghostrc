@@ -1,21 +1,23 @@
 # Code of Conduct
 
-We want ghostrc to be a welcoming, constructive space for everyone, regardless of background, identity, experience, or point of view.
+## Our Commitment
 
-## Expected behavior
+We are committed to providing a respectful, inclusive, and constructive environment for everyone participating in this project.
 
-- Be respectful, patient, and considerate.
-- Discuss ideas and work, not a person's worth or identity.
-- Give and receive feedback constructively.
-- Respect different perspectives and experience levels.
-- Keep community spaces focused on the project and its participants.
+## Expected Behavior
 
-## Unacceptable behavior
+- Treat others with respect and communicate constructively.
+- Accept good-faith feedback and focus discussion on the project.
+- Respect privacy and do not publish personal or sensitive information.
 
-Harassment, insults, discriminatory or demeaning language, personal attacks, unwanted sexual attention, threats, and deliberate disruption are not acceptable. Publishing another person's private information without permission is also unacceptable.
+## Unacceptable Behavior
 
-## Scope and enforcement
+Harassment, discrimination, threats, personal attacks, doxxing, and disruptive or abusive conduct are not acceptable.
 
-This applies in project issues, pull requests, discussions, and other spaces when someone is representing ghostrc. Maintainers may remove content, close discussions, or restrict participation in response to behavior that violates this code. They will consider the impact and context of a report and aim to handle it fairly.
+## Enforcement
 
-Report a concern privately by contacting the project maintainer through the [MatrixTM26 GitHub profile](https://github.com/MatrixTM26). Please include enough detail to understand what happened. Reports will be handled as confidentially as practical.
+Project maintainers may edit or remove content that violates this code and may limit participation when necessary. Decisions will be made with the safety of participants and the health of the project in mind.
+
+## Reporting
+
+Report a conduct concern privately to the maintainers at [COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com). Include enough context to assess the concern; reports will be handled as confidentially as practical.
