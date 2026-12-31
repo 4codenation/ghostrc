@@ -1,12 +1,12 @@
 # Configuration
 
-ghostrc embeds its defaults from [`Resources/DefaultConfiguration.json`](../Resources/DefaultConfiguration.json). A project configuration can override those defaults or define additional language profiles.
+ghostrc embeds its default settings from [`Resources/Settings.json`](../Resources/Settings.json) and its language profiles from [`Resources/Languages.json`](../Resources/Languages.json). A project configuration can override defaults or define additional language profiles.
 
 ## Discovery and precedence
 
-For each input file or directory, ghostrc searches that directory and its ancestors for `.ghostrc` or `.ghostrc.json`. An explicit `--Configuration <file>` path takes precedence over discovery. Configuration values are combined with the built-in defaults; a setting in a language profile overrides the same top-level setting.
+For each input file or directory, `ghostrc` searches that directory and its ancestors for `.ghostrc` or `.ghostrc.json`. An explicit `-config <file>` path takes precedence over discovery. Configuration values are combined with the built-in defaults; a setting in a language profile overrides the same top-level setting.
 
-Run `cargo run -- --Initialize` from a directory without an existing config to create `.ghostrc.json` with all default options. It will fail rather than overwrite an existing `.ghostrc` or `.ghostrc.json`.
+Run `ghostrc -init-config` from a directory without an existing config to create `.ghostrc.json` with all default options. It will fail rather than overwrite an existing `.ghostrc` or `.ghostrc.json`. When developing from a checkout, use `cargo run -- -init-config`.
 
 ## Common options
 
@@ -44,4 +44,4 @@ This project config uses two-space indentation and adds `*.mydsl` as a file exte
 }
 ```
 
-Profile names and engine names must match the supported implementation. Existing profiles can be customized by using their name under `Languages`; for example, set `"IndentSize": 2` inside `"Python"` to override only Python's indentation setting. Available engines and options are defined by the built-in profiles in `Resources/DefaultConfiguration.json` and the formatter source.
+Profile names and engine names must match the supported implementation. Existing profiles can be customized by using their name under `Languages`; for example, set `"IndentSize": 2` inside `"Python"` to override only Python's indentation setting. Available engines and options are defined by the built-in profiles in `Resources/Languages.json` and the formatter source.

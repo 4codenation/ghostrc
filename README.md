@@ -1,86 +1,91 @@
 # GhostRC
 
-**GhostRC (GhostFormatter)** is a local, all-in-one code formatter written in Rust. It formats files and directories using language-aware profiles and configurable style rules, with preview, check, copy, and in-place write modes.
+**GhostRC** is an all-in-one command-line code formatter written in Rust. It formats files and directories using language-aware profiles and configurable style rules, with preview, check, copy, and in-place write modes.
 
 [![Rust CI](https://github.com/MatrixTM26/ghostrc/actions/workflows/ci.yml/badge.svg)](https://github.com/MatrixTM26/ghostrc/actions/workflows/ci.yml)
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![Crates.io](https://img.shields.io/crates/v/ghostrc.svg)](https://crates.io/crates/ghostrc)
+[![Downloads](https://img.shields.io/crates/d/ghostrc.svg)](https://crates.io/crates/ghostrc)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ![GhostRC](public/images/grc.png)
 
 ## Features
 
-- **68 supported language profiles** covering common programming languages, markup, configuration, and text formats.
-- Format individual files, directories, or standard input; recursively discover supported files by default.
-- Select languages, exclude matching paths, and control recursive discovery.
-- Choose a safe preview, a check-only run, formatted copies, or in-place writes with optional backups.
-- Review changes with a diff, watch files for updates, and process files in parallel.
+- **68 supported language profiles** covering programming languages, markup, configuration, and text formats.
+- Format individual files, directories, or standard input; recursive directory discovery is enabled by default.
+- Select languages, exclude matching paths, and disable recursion when needed.
+- Preview output, check formatting, write formatted copies, or update files in place with optional backups.
+- Inspect diffs, watch for file changes, and process files in parallel.
 - Configure shared defaults and per-language profiles with `.ghostrc` or `.ghostrc.json`.
-- Run entirely on your machine; GhostRC does not require an external formatting service.
+- Run locally without an external formatting service or runtime dependencies.
 
-Formatting behavior varies by language profile. GhostRC is a formatter, not a compiler or a guarantee that source code is syntactically or semantically valid. Review changes before applying them to important files.
+Formatting behavior varies by language profile. GhostRC is not a compiler and does not guarantee that source code is syntactically or semantically valid. Review output before applying changes to important files.
+
+## Install
+
+Install the published crate from [crates.io](https://crates.io/crates/ghostrc):
+
+```sh
+cargo install ghostrc
+```
+
+This installs the `ghostrc` executable. Verify the installation and see available language profiles:
+
+```sh
+ghostrc -version
+ghostrc -list-supported
+ghostrc -help
+```
+
+To install the latest source from GitHub instead:
+
+```sh
+cargo install --git https://github.com/MatrixTM26/ghostrc.git
+```
 
 ## Supported languages
 
 The built-in profiles are: Assembly, Astro, Batch, C, C++, C#, CMake, Clojure, CSS, Dart, DeviceTree, Dockerfile, Elixir, Erlang, Fish, Fortran, GLSL, Go, GraphQL, Groovy, Haskell, HLSL, HTML, Java, JavaScript, JavaScript React (JSX), Julia, JSON, Kotlin, LinkerScript, Lisp, Lua, Makefile, Markdown, Nim, Nix, Objective-C, Pascal, Perl, PHP, PowerShell, Prisma, Properties, Protobuf, Python, R, Ruby, Rust, Scala, SCSS, Shell, Solidity, SQL, Suricata, Svelte, Swift, Terraform, TOML, TypeScript, TypeScript React (TSX), VHDL, Verilog, Vim, XML, Yaml, Yara, and Zig.
 
-Run `-list-supported` to see each profile's formatting engine and recognized file extensions.
-
-## Requirements
-
-- Rust stable toolchain with Cargo.
-
-## Build from source
-
-```sh
-git clone https://github.com/MatrixTM26/ghostrc.git
-cd ghostrc
-cargo build --release
-```
-
-The executable is `target/release/GhostFormatter` (on Windows, `target/release/GhostFormatter.exe`). Check the available profiles and CLI help:
-
-```sh
-./target/release/GhostFormatter -list-supported
-./target/release/GhostFormatter -help
-```
+Run `ghostrc -list-supported` to see each profile's formatting engine and recognized file extensions.
 
 ## Quick start
 
-Preview formatting for a directory. Preview is the default and does not modify the source files:
+Preview formatting for a directory. Preview is the default and does not modify source files:
 
 ```sh
-./target/release/GhostFormatter -target-dir src -diff
+ghostrc -target-dir src -diff
 ```
 
-Check whether files need formatting. The command exits with status `1` when changes are needed and `0` when they are already formatted; a processing error exits with status `2`:
+Check whether files need formatting. The command exits with status `1` when formatting changes are needed, `0` when files are already formatted, and `2` when an error occurs:
 
 ```sh
-./target/release/GhostFormatter -target-dir src -check
+ghostrc -target-dir src -check
 ```
 
 Write formatted results in place. Add `-backup` to keep a `.Backup` copy of each original file:
 
 ```sh
-./target/release/GhostFormatter -target-dir src -overwrite -backup
+ghostrc -target-dir src -overwrite -backup
 ```
 
-Write copies to a separate directory instead of changing the originals:
+Write copies to a separate directory instead of changing originals:
 
 ```sh
-./target/release/GhostFormatter -target-dir src -copy -output-dir formatted-output
+ghostrc -target-dir src -copy -output-dir formatted-output
 ```
 
-Format selected languages or individual files:
+Select languages or individual files:
 
 ```sh
-./target/release/GhostFormatter -target-dir . -language Rust,JavaScript
-./target/release/GhostFormatter -target-file src/main.rs,src/Application.rs
+ghostrc -target-dir . -language Rust,JavaScript
+ghostrc -target-file src/main.rs,src/Application.rs
 ```
 
-Format source from standard input by providing a filename so GhostRC can choose the matching profile:
+Format standard input by providing a filename so GhostRC can select the matching profile:
 
 ```sh
-printf 'fn main(){println!("hello");}' | ./target/release/GhostFormatter -stdin example.rs
+printf 'fn main(){println!("hello");}' | ghostrc -stdin example.rs
 ```
 
 ## Configuration
@@ -88,27 +93,46 @@ printf 'fn main(){println!("hello");}' | ./target/release/GhostFormatter -stdin 
 Create a starter `.ghostrc.json` in the current directory:
 
 ```sh
-./target/release/GhostFormatter -init-config
+ghostrc -init-config
 ```
 
-GhostRC loads `.ghostrc` or `.ghostrc.json` from the target directory or its ancestors. Use `-config <file>` to provide an explicit configuration file, `-no-config` to ignore discovered configuration, or `-set Key=Value` to override a setting for one run. Command-line options such as `-indent-size`, `-line-width`, `-use-tabs`, and `-end-of-line` provide shortcuts for common overrides.
+GhostRC discovers `.ghostrc` or `.ghostrc.json` in the target directory or its ancestors. Use `-config <file>` to specify a configuration file, `-no-config` to ignore discovered configuration, or `-set Key=Value` to override a setting for one run. Common shortcuts include `-indent-size`, `-line-width`, `-use-tabs`, and `-end-of-line`.
 
-See the [configuration guide](docs/CONFIGURATION.md) for examples and the options available to language profiles. `Resources/Help.txt` lists all command-line options.
+See the [configuration guide](docs/CONFIGURATION.md) for examples and language profile options. `ghostrc -help` lists every command-line option.
+
+## Build from source
+
+Requirements: the stable Rust toolchain and Cargo.
+
+```sh
+git clone https://github.com/MatrixTM26/ghostrc.git
+cd ghostrc
+cargo build --locked --release
+```
+
+The executable is written to `target/release/ghostrc` (`target/release/ghostrc.exe` on Windows).
+
+## Releases and packages
+
+Version tags matching `v*` run the release workflow. It validates the tag against `Cargo.toml`, checks and packages the crate, publishes it to crates.io, and creates a GitHub Release with Linux, macOS, and Windows binaries. Repository maintainers must configure the `CARGO_REGISTRY_TOKEN` repository Actions secret with a crates.io publish token before publishing a new version.
+
+Install the crate from crates.io with `cargo install ghostrc`, or download a prebuilt archive from the [GitHub Releases](https://github.com/MatrixTM26/ghostrc/releases) page.
 
 ## Development
 
-Run the same checks used by the GitHub Actions workflow:
+Run the checks used by continuous integration:
 
 ```sh
 cargo check --all-targets --locked
 cargo test --all-targets --locked
+cargo package --locked --no-verify
 ```
 
 Contributions should follow [CONTRIBUTING.md](.github/CONTRIBUTING.md). Please report suspected vulnerabilities privately according to [SECURITY.md](SECURITY.md), not in a public issue.
 
 ## License
 
-GhostRC is distributed under the [GNU Affero General Public License v3.0](LICENSE).
+GhostRC is distributed under the [MIT License](LICENSE).
 
 ## Contact
 

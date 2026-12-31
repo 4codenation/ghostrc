@@ -2,9 +2,10 @@
 name = "ghostrc"
 version = "0.2.0"
 edition = "2021"
-description = "All In One Code Formatter Configured By .ghostrc"
+description = "An all-in-one code formatter configured by .ghostrc"
 license = "MIT"
 readme = "README.md"
+repository = "https://github.com/MatrixTM26/ghostrc"
 keywords = ["formatter", "cli", "beautifier", "code-style", "termux"]
 categories = ["command-line-utilities", "development-tools"]
 

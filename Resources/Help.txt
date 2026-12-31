@@ -1,4 +1,4 @@
-ghostrc - All In One Code Formatter
+ghostrc - All-in-One Code Formatter
 
 Usage:
     ghostrc [Options] [Files Or Directories]
