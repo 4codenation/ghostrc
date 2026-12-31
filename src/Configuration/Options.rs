@@ -1,0 +1,61 @@
+use crate::Configuration::Profile::LanguageProfile;
+
+pub struct FormatOptions {
+    pub IndentSize: usize,
+    pub TabWidth: usize,
+    pub UseTabs: bool,
+    pub PrintWidth: usize,
+    pub WrapLongLines: bool,
+    pub TrimTrailingWhitespace: bool,
+    pub InsertFinalNewline: bool,
+    pub EndOfLine: String,
+    pub MaxBlankLines: usize,
+    pub TrimBlankLinesInBlocks: bool,
+    pub BraceStyle: String,
+    pub ExpandShortBlocks: bool,
+    pub IndentCaseLabels: bool,
+    pub CollapseSpaces: bool,
+    pub SpaceAfterComma: bool,
+    pub SpaceAfterKeyword: bool,
+    pub BracketSpacing: bool,
+    pub SpaceBeforeBrace: String,
+    pub SpaceAfterColon: String,
+    pub SpaceAroundOperators: bool,
+    pub SpaceAroundArithmetic: bool,
+    pub ListStyle: String,
+    pub PreserveExpandedObjects: bool,
+    pub TrailingComma: String,
+    pub BlankLineAroundHeadings: bool,
+}
+
+impl FormatOptions {
+    pub fn FromProfile(Profile: &LanguageProfile) -> FormatOptions {
+        FormatOptions {
+            IndentSize: Profile.Number("IndentSize").clamp(1, 16),
+            TabWidth: Profile.Number("TabWidth").clamp(1, 16),
+            UseTabs: Profile.Flag("UseTabs"),
+            PrintWidth: Profile.Number("PrintWidth").max(20),
+            WrapLongLines: Profile.Flag("WrapLongLines"),
+            TrimTrailingWhitespace: Profile.Flag("TrimTrailingWhitespace"),
+            InsertFinalNewline: Profile.Flag("InsertFinalNewline"),
+            EndOfLine: Profile.Text("EndOfLine"),
+            MaxBlankLines: Profile.Number("MaxBlankLines"),
+            TrimBlankLinesInBlocks: Profile.Flag("TrimBlankLinesInBlocks"),
+            BraceStyle: Profile.Text("BraceStyle"),
+            ExpandShortBlocks: Profile.Flag("ExpandShortBlocks"),
+            IndentCaseLabels: Profile.Flag("IndentCaseLabels"),
+            CollapseSpaces: Profile.Flag("CollapseSpaces"),
+            SpaceAfterComma: Profile.Flag("SpaceAfterComma"),
+            SpaceAfterKeyword: Profile.Flag("SpaceAfterKeyword"),
+            BracketSpacing: Profile.Flag("BracketSpacing"),
+            SpaceBeforeBrace: Profile.Text("SpaceBeforeBrace"),
+            SpaceAfterColon: Profile.Text("SpaceAfterColon"),
+            SpaceAroundOperators: Profile.Flag("SpaceAroundOperators"),
+            SpaceAroundArithmetic: Profile.Flag("SpaceAroundArithmetic"),
+            ListStyle: Profile.Text("ListStyle"),
+            PreserveExpandedObjects: Profile.Flag("PreserveExpandedObjects"),
+            TrailingComma: Profile.Text("TrailingComma"),
+            BlankLineAroundHeadings: Profile.Flag("BlankLineAroundHeadings"),
+        }
+    }
+}

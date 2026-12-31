@@ -1,7 +1,10 @@
-use crate::Configuration::{Configuration, LanguageProfile};
-use crate::Engine::Brace;
-use crate::Layout::{FormatOptions, IndentLevel, OutputLine};
-use crate::Lexer::SyntaxRules;
+use crate::Configuration::Options::FormatOptions;
+use crate::Configuration::Profile::LanguageProfile;
+use crate::Configuration::Settings::Configuration;
+use crate::Engine::Code::Model;
+use crate::Lexing::Scanner::SyntaxRules;
+use crate::Pipeline::Finalize::OutputLine;
+use crate::Support::Text::IndentLevel;
 
 struct Tag {
     Name: String,
@@ -114,7 +117,9 @@ impl Document {
         let mut Started = None;
         while Position < Text.len() {
             let Rest = &Text[Position..];
-            let Some(Character) = Rest.chars().next() else { break };
+            let Some(Character) = Rest.chars().next() else {
+                break
+            };
             match std::mem::replace(&mut self.Mode, Mode::Content) {
                 Mode::Comment(Terminator) => match Rest.find(Terminator) {
                     Some(Found) => Position += Found + Terminator.len(),
@@ -197,7 +202,11 @@ pub fn Format(Source: &str, Profile: &LanguageProfile, Settings: &Configuration,
             Mode::Preformatted(_) | Mode::Comment(_) => Some((Page.Stack.len(), true)),
             Mode::Tag(Current) => {
                 let Closing = Trimmed.starts_with('>') || Trimmed.starts_with("/>");
-                let Level = if Closing { Current.Level } else { Current.Level + 1 };
+                let Level = if Closing {
+                    Current.Level
+                } else {
+                    Current.Level + 1
+                };
                 Some((Level, Current.Quote.is_some()))
             }
             Mode::Content => None,
@@ -226,9 +235,10 @@ pub fn Format(Source: &str, Profile: &LanguageProfile, Settings: &Configuration,
                 (Some(End), Some(Language)) => {
                     let Block = Lines[Index + 1..End].join("\n");
                     if !Block.is_empty() {
-                        let InnerOptions = FormatOptions::FromProfile(&Language);
+                        let mut InnerOptions = FormatOptions::FromProfile(&Language);
+                        InnerOptions.TrailingComma = "Keep".to_string();
                         let InnerRules = SyntaxRules::FromProfile(&Language);
-                        Output.extend(Brace::Format(&Block, &InnerOptions, &InnerRules, Page.Stack.len()));
+                        Output.extend(Model::Format(&Block, &InnerOptions, &InnerRules, &Language.Text("BlockStyle"), false, Page.Stack.len()));
                     }
                     Index = End;
                     continue;

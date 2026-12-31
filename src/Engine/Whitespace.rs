@@ -1,5 +1,5 @@
-use crate::Layout::OutputLine;
-use crate::Lexer::{Scan, SyntaxRules};
+use crate::Lexing::Scanner::{Scan, SyntaxRules};
+use crate::Pipeline::Finalize::OutputLine;
 
 pub fn Format(Source: &str, Rules: &SyntaxRules) -> Vec<OutputLine> {
     Scan(Source, Rules)

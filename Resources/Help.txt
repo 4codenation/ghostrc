@@ -1,19 +1,46 @@
 GhostFormatter - All In One Code Formatter
 
 Usage:
-    GhostFormatter [Options] <Files Or Directories>
+    GhostFormatter [Options] [Files Or Directories]
 
-Options:
-    --Write                       Format Files In Place
-    --Check                       Exit With Code 1 When A File Needs Formatting
-    --Configuration <File>        Use A Specific Configuration File
-    --StandardInput <FileName>    Format Standard Input Using The Language Of FileName
-    --Initialize                  Create .ghostrc.json In The Current Directory
-    --Languages                   List Supported Languages
-    --Verbose                     Show Unchanged Files
-    --Debug                       Show Language And Engine For Every File
-    --Version                     Show Version
-    --Help                        Show This Help
+Targets:
+    -target-file <Files>          Format Specific Files, Separated By Comma
+    -target-dir <Directories>     Format All Files In Directories, Separated By Comma
+    -language <Languages>         Only These Languages, For Example java,js,css
+    -exclude <Patterns>           Skip Paths That Match, For Example *.pb.go,tests/*
+    -no-recursive                 Do Not Enter Subdirectories
+    -stdin <FileName>             Format Standard Input Using The Language Of FileName
+
+Write Modes (Without One Of These The Result Is Only Printed):
+    -overwrite                    Write The Result Into The Original Files
+    -copy                         Write The Result To New Files In The Copy Directory
+    -check                        Exit With Code 1 When A File Needs Formatting
+    -output-dir <Directory>       Destination For -copy
+    -backup                       Keep A .Backup File Before -overwrite
+    -diff                         Show The Changes
+    -watch                        Format Again When Files Change
+    -interval <Milliseconds>      Delay Between Checks For -watch
+
+Configuration:
+    -init-config                  Create .ghostrc.json
+    -config <File>                Use A Specific Configuration File
+    -no-config                    Ignore .ghostrc And .ghostrc.json
+    -print-config <File>          Show The Effective Configuration Of A File Or Language
+    -line-width <Number>          Override PrintWidth
+    -indent-size <Number>         Override IndentSize
+    -use-tabs                     Indent With Tabs
+    -end-of-line <Value>          LineFeed, CarriageReturnLineFeed Or Auto
+    -set <Key=Value>              Override Any Configuration Key
+
+Information:
+    -list-supported               List Supported Languages
+    -jobs <Number>                Number Of Parallel Workers
+    -stats                        Show File Count For Each Language
+    -quiet                        Hide INFO Messages
+    -verbose                      Show Unchanged Files
+    -debug                        Show Language And Engine For Every File
+    -version                      Show Version
+    -help                         Show This Help
 
 Exit Codes:
     0    Success

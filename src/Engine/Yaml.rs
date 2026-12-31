@@ -1,4 +1,5 @@
-use crate::Layout::{FormatOptions, OutputLine};
+use crate::Configuration::Options::FormatOptions;
+use crate::Pipeline::Finalize::OutputLine;
 
 #[derive(Clone, Copy)]
 struct Region {
@@ -39,7 +40,9 @@ fn OpensQuote(Content: &str) -> Option<char> {
 
 fn StartsBlockScalar(Content: &str) -> bool {
     let Cleaned = Content.split(" #").next().unwrap_or(Content).trim_end();
-    let Some(Indicator) = Cleaned.split_whitespace().last() else { return false };
+    let Some(Indicator) = Cleaned.split_whitespace().last() else {
+        return false
+    };
     if !(Indicator.starts_with('|') || Indicator.starts_with('>')) {
         return false;
     }
@@ -54,7 +57,9 @@ fn StartsBlockScalar(Content: &str) -> bool {
 }
 
 fn Place(Levels: &[(usize, usize)], Indent: usize, Size: usize) -> usize {
-    let Some(Position) = Levels.iter().rposition(|(Original, _)| *Original <= Indent) else { return 0 };
+    let Some(Position) = Levels.iter().rposition(|(Original, _)| *Original <= Indent) else {
+        return 0
+    };
     let (Original, Formatted) = Levels[Position];
     if Original == Indent {
         Formatted

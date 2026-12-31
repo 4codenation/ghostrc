@@ -1,4 +1,5 @@
-use crate::Layout::{FormatOptions, OutputLine};
+use crate::Configuration::Options::FormatOptions;
+use crate::Pipeline::Finalize::OutputLine;
 
 fn OpeningFence(Trimmed: &str) -> Option<String> {
     let First = Trimmed.chars().next().filter(|Character| matches!(Character, '`' | '~'))?;

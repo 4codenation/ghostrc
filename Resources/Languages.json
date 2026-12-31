@@ -1,0 +1,586 @@
+{
+    "C": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["c", "h"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "CharacterLiterals": true,
+        "Preprocessor": true
+    },
+    "CPlusPlus": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "ino", "cu", "cuh"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "Aliases": ["c++", "cpp"],
+        "CharacterLiterals": true,
+        "Preprocessor": true,
+        "RawStringStyle": "CPlusPlus"
+    },
+    "ObjectiveC": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["m", "mm"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "Aliases": ["objc", "objective-c"],
+        "CharacterLiterals": true,
+        "Preprocessor": true
+    },
+    "CSharp": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["cs"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "Aliases": ["c#"],
+        "RawQuotes": ["\"\"\""],
+        "RawStringStyle": "CSharp",
+        "CharacterLiterals": true,
+        "Preprocessor": true
+    },
+    "Java": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["java"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "MultilineQuotes": ["\"\"\""],
+        "CharacterLiterals": true
+    },
+    "Rust": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["rs"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["'"],
+        "ContinuationIndent": true,
+        "NestedComments": true,
+        "MultilineQuotes": ["\""],
+        "RawStringStyle": "Rust",
+        "Lifetimes": true
+    },
+    "Go": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["go"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "Aliases": ["golang"],
+        "RawQuotes": ["`"],
+        "IndentCaseLabels": false,
+        "SemicolonInsertion": "Go",
+        "TrailingComma": "Required"
+    },
+    "JavaScript": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["js", "mjs", "cjs"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "Aliases": ["node"],
+        "Markup": true,
+        "TemplateLiterals": true,
+        "RegexLiterals": true,
+        "SemicolonInsertion": "JavaScript",
+        "TrailingComma": "None",
+        "BracketSpacing": true
+    },
+    "JavaScriptReact": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["jsx"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "Markup": true,
+        "TemplateLiterals": true,
+        "RegexLiterals": true,
+        "SemicolonInsertion": "JavaScript",
+        "TrailingComma": "None",
+        "BracketSpacing": true
+    },
+    "TypeScript": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["ts", "mts", "cts"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "TemplateLiterals": true,
+        "RegexLiterals": true,
+        "SemicolonInsertion": "JavaScript",
+        "TrailingComma": "None",
+        "BracketSpacing": true
+    },
+    "TypeScriptReact": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["tsx"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "Markup": true,
+        "TemplateLiterals": true,
+        "RegexLiterals": true,
+        "SemicolonInsertion": "JavaScript",
+        "TrailingComma": "None",
+        "BracketSpacing": true
+    },
+    "Kotlin": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["kt", "kts"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "NestedComments": true,
+        "RawQuotes": ["\"\"\""]
+    },
+    "Swift": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["swift"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\""],
+        "ContinuationIndent": true,
+        "NestedComments": true,
+        "MultilineQuotes": ["\"\"\""],
+        "RawStringStyle": "Swift"
+    },
+    "Dart": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["dart"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "NestedComments": true,
+        "MultilineQuotes": ["\"\"\"", "'''"]
+    },
+    "Scala": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["scala", "sc"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "NestedComments": true,
+        "RawQuotes": ["\"\"\""],
+        "CharacterLiterals": true
+    },
+    "Groovy": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["groovy", "gradle"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "MultilineQuotes": ["\"\"\"", "'''"]
+    },
+    "Php": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["php"],
+        "LineComments": ["//", "#"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": [],
+        "ContinuationIndent": true,
+        "MultilineQuotes": ["\"", "'"],
+        "HeredocStyle": "Php",
+        "PreserveWhenContains": "?>"
+    },
+    "Zig": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["zig"],
+        "LineComments": ["//", "\\\\"],
+        "BlockComments": [],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "CharacterLiterals": true
+    },
+    "Protobuf": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["proto"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": false,
+        "Aliases": ["proto"]
+    },
+    "Solidity": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["sol"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true
+    },
+    "GraphQL": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["graphql", "gql"],
+        "LineComments": ["#"],
+        "BlockComments": [],
+        "Quotes": ["\""],
+        "ContinuationIndent": false,
+        "MultilineQuotes": ["\"\"\""],
+        "SpaceAroundArithmetic": false
+    },
+    "Prisma": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["prisma"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\""],
+        "ContinuationIndent": false
+    },
+    "Terraform": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["tf", "hcl", "tfvars"],
+        "LineComments": ["#", "//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\""],
+        "ContinuationIndent": true,
+        "Aliases": ["hcl"],
+        "HeredocStyle": "Shell",
+        "SpaceAroundArithmetic": false
+    },
+    "Yara": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["yar", "yara"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "RegexLiterals": true
+    },
+    "DeviceTree": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["dts", "dtsi"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "SpaceAroundArithmetic": false
+    },
+    "LinkerScript": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["ld", "lds"],
+        "LineComments": [],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "SpaceAroundArithmetic": false
+    },
+    "Glsl": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["glsl", "vert", "frag", "geom", "comp", "tesc", "tese"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "Preprocessor": true
+    },
+    "Hlsl": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["hlsl", "fx"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "ContinuationIndent": true,
+        "Preprocessor": true
+    },
+    "Css": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["css"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "BlockStyle": "All",
+        "SpaceBeforeBrace": "Always",
+        "SpaceAfterColon": "Declarations",
+        "SpaceAfterKeyword": false,
+        "SpaceAroundOperators": false
+    },
+    "Scss": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["scss", "less"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\"", "'"],
+        "BlockStyle": "All",
+        "SpaceBeforeBrace": "Always",
+        "SpaceAfterColon": "Declarations",
+        "SpaceAfterKeyword": false,
+        "SpaceAroundOperators": false,
+        "Aliases": ["less"],
+        "LineComments": ["//"],
+        "CommentNeedsBoundary": true
+    },
+    "Json": {
+        "Engine": "CurlyBrace",
+        "Extensions": ["json", "jsonc"],
+        "FileNames": [".ghostrc", ".prettierrc", ".babelrc", ".eslintrc"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\""],
+        "BlockStyle": "None",
+        "SpaceAfterColon": "Always",
+        "SpaceAroundOperators": false,
+        "SpaceAfterKeyword": false,
+        "BracketSpacing": true
+    },
+    "Python": {
+        "Engine": "Indentation",
+        "Extensions": ["py", "pyw", "pyi"],
+        "Aliases": ["python3"],
+        "LineComments": ["#"],
+        "Quotes": ["\"", "'"],
+        "MultilineQuotes": ["\"\"\"", "'''"],
+        "BlockStyle": "None",
+        "MaxBlankLines": 2,
+        "SpaceAfterKeyword": false
+    },
+    "Shell": {
+        "Engine": "ShellKeyword",
+        "Extensions": ["sh", "bash", "zsh"],
+        "Aliases": ["shell"],
+        "FileNames": [".bashrc", ".bash_profile", ".zshrc", ".profile"],
+        "LineComments": ["#"],
+        "CommentNeedsBoundary": true,
+        "BackslashEscapesCode": true,
+        "MultilineQuotes": ["\""],
+        "RawQuotes": ["'"],
+        "HeredocStyle": "Shell"
+    },
+    "Yaml": {
+        "Engine": "Yaml",
+        "Extensions": ["yml", "yaml"],
+        "FileNames": [".clang-format", ".clang-tidy"]
+    },
+    "Html": {
+        "Engine": "Markup",
+        "Extensions": ["html", "htm", "vue"],
+        "Aliases": ["vue"],
+        "VoidElements": ["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"],
+        "PreformattedElements": ["pre", "textarea"],
+        "OptionalCloseElements": ["li", "p", "td", "th", "tr", "option", "dt", "dd", "thead", "tbody"],
+        "EmbeddedElements": { "script": "JavaScript", "style": "Css" },
+        "ScriptTypes": ["text/javascript", "module", "application/javascript", "application/json", "application/ld+json", "text/css"]
+    },
+    "Xml": {
+        "Engine": "Markup",
+        "Extensions": ["xml", "svg", "xsd", "plist", "xaml", "csproj"],
+        "CaseSensitive": true
+    },
+    "Markdown": {
+        "Engine": "Markdown",
+        "Extensions": ["md", "markdown"]
+    },
+    "Toml": {
+        "Engine": "Whitespace",
+        "Extensions": ["toml"],
+        "LineComments": ["#"],
+        "Quotes": ["\"", "'"],
+        "MultilineQuotes": ["\"\"\""],
+        "RawQuotes": ["'''"]
+    },
+    "Sql": {
+        "Engine": "Whitespace",
+        "Extensions": ["sql"],
+        "LineComments": ["--"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\""],
+        "RawQuotes": ["'"]
+    },
+    "Lua": {
+        "Engine": "Whitespace",
+        "Extensions": ["lua"],
+        "LineComments": ["--"],
+        "BlockComments": [["--[[", "]]"]],
+        "BlockStrings": [["[[", "]]"]],
+        "Quotes": ["\"", "'"]
+    },
+    "Ruby": {
+        "Engine": "Whitespace",
+        "Extensions": ["rb"],
+        "LineComments": ["#"],
+        "MultilineQuotes": ["\"", "'"],
+        "HeredocStyle": "Ruby"
+    },
+    "Makefile": {
+        "Engine": "Whitespace",
+        "Extensions": ["mk"],
+        "FileNames": ["Makefile", "makefile", "GNUmakefile"],
+        "LineComments": ["#"],
+        "CommentNeedsBoundary": true
+    },
+    "Dockerfile": {
+        "Engine": "Whitespace",
+        "Extensions": ["dockerfile"],
+        "FileNames": ["Dockerfile", "Containerfile"],
+        "LineComments": ["#"],
+        "CommentNeedsBoundary": true,
+        "HeredocStyle": "Shell"
+    },
+    "PowerShell": {
+        "Engine": "Whitespace",
+        "Extensions": ["ps1", "psm1"],
+        "LineComments": ["#"],
+        "BlockComments": [["<#", "#>"]],
+        "RawQuotes": ["\"", "'"]
+    },
+    "Properties": {
+        "Engine": "Whitespace",
+        "Extensions": ["properties", "ini", "conf", "cfg"],
+        "FileNames": [".editorconfig"],
+        "TrimTrailingWhitespace": false
+    },
+    "Verilog": {
+        "Engine": "Whitespace",
+        "Extensions": ["v", "sv", "svh"],
+        "LineComments": ["//"],
+        "BlockComments": [["/*", "*/"]],
+        "Quotes": ["\""]
+    },
+    "Vhdl": {
+        "Engine": "Whitespace",
+        "Extensions": ["vhd", "vhdl"],
+        "LineComments": ["--"]
+    },
+    "Assembly": {
+        "Engine": "Whitespace",
+        "Extensions": ["asm", "s"],
+        "Aliases": ["asm"],
+        "BlockComments": [["/*", "*/"]]
+    },
+    "R": {
+        "Engine": "Whitespace",
+        "Extensions": ["r"],
+        "LineComments": ["#"],
+        "MultilineQuotes": ["\"", "'"]
+    },
+    "Julia": {
+        "Engine": "Whitespace",
+        "Extensions": ["jl"],
+        "LineComments": ["#"],
+        "BlockComments": [["#=", "=#"]],
+        "MultilineQuotes": ["\"\"\"", "\""]
+    },
+    "Nim": {
+        "Engine": "Whitespace",
+        "Extensions": ["nim", "nims"],
+        "LineComments": ["#"],
+        "MultilineQuotes": ["\"\"\""],
+        "Quotes": ["\""]
+    },
+    "Perl": {
+        "Engine": "Whitespace",
+        "Extensions": ["pl", "pm"],
+        "LineComments": ["#"],
+        "CommentNeedsBoundary": true,
+        "MultilineQuotes": ["\"", "'"],
+        "HeredocStyle": "Shell"
+    },
+    "Haskell": {
+        "Engine": "Whitespace",
+        "Extensions": ["hs"],
+        "LineComments": ["--"],
+        "BlockComments": [["{-", "-}"]],
+        "MultilineQuotes": ["\""]
+    },
+    "Elixir": {
+        "Engine": "Whitespace",
+        "Extensions": ["ex", "exs"],
+        "LineComments": ["#"],
+        "MultilineQuotes": ["\"\"\"", "'''", "\""]
+    },
+    "Erlang": {
+        "Engine": "Whitespace",
+        "Extensions": ["erl", "hrl"],
+        "LineComments": ["%"],
+        "MultilineQuotes": ["\""]
+    },
+    "Clojure": {
+        "Engine": "Whitespace",
+        "Extensions": ["clj", "cljs", "cljc", "edn"],
+        "LineComments": [";"],
+        "MultilineQuotes": ["\""],
+        "BackslashEscapesCode": true
+    },
+    "Lisp": {
+        "Engine": "Whitespace",
+        "Extensions": ["lisp", "el", "scm"],
+        "LineComments": [";"],
+        "MultilineQuotes": ["\""],
+        "BackslashEscapesCode": true
+    },
+    "Fortran": {
+        "Engine": "Whitespace",
+        "Extensions": ["f", "f90", "f95"]
+    },
+    "Pascal": {
+        "Engine": "Whitespace",
+        "Extensions": ["pas", "pp"]
+    },
+    "Batch": {
+        "Engine": "Whitespace",
+        "Extensions": ["bat", "cmd"]
+    },
+    "Fish": {
+        "Engine": "Whitespace",
+        "Extensions": ["fish"],
+        "LineComments": ["#"],
+        "CommentNeedsBoundary": true,
+        "MultilineQuotes": ["\"", "'"],
+        "BackslashEscapesCode": true
+    },
+    "Nix": {
+        "Engine": "Whitespace",
+        "Extensions": ["nix"],
+        "LineComments": ["#"],
+        "BlockComments": [["/*", "*/"]],
+        "RawQuotes": ["''"],
+        "MultilineQuotes": ["\""]
+    },
+    "CMake": {
+        "Engine": "Whitespace",
+        "Extensions": ["cmake"],
+        "FileNames": ["CMakeLists.txt"],
+        "LineComments": ["#"],
+        "BlockStrings": [["[[", "]]"]],
+        "MultilineQuotes": ["\""]
+    },
+    "Svelte": {
+        "Engine": "Whitespace",
+        "Extensions": ["svelte"]
+    },
+    "Astro": {
+        "Engine": "Whitespace",
+        "Extensions": ["astro"]
+    },
+    "Suricata": {
+        "Engine": "Whitespace",
+        "Extensions": ["rules"],
+        "Aliases": ["snort"],
+        "LineComments": ["#"],
+        "Quotes": ["\""]
+    },
+    "Ignore": {
+        "Engine": "Whitespace",
+        "Extensions": ["gitignore"],
+        "FileNames": [".gitignore", ".dockerignore", ".npmignore"],
+        "TrimTrailingWhitespace": false
+    },
+    "Vim": {
+        "Engine": "Whitespace",
+        "Extensions": ["vim"],
+        "FileNames": [".vimrc"]
+    }
+}

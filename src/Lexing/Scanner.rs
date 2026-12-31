@@ -1,5 +1,5 @@
-use crate::Configuration::LanguageProfile;
-use crate::Layout::IsIdentifier;
+use crate::Configuration::Profile::LanguageProfile;
+use crate::Support::Text::IsIdentifier;
 
 const RegexPrefixKeywords: [&str; 13] = ["return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "yield", "await"];
 
@@ -29,6 +29,7 @@ pub struct SyntaxRules {
     pub RawQuotes: Vec<String>,
     pub RawStringStyle: String,
     pub HeredocStyle: String,
+    pub SemicolonInsertion: String,
     pub NestedComments: bool,
     pub CommentNeedsBoundary: bool,
     pub CharacterLiterals: bool,
@@ -57,6 +58,7 @@ impl SyntaxRules {
             RawQuotes: LongestFirst("RawQuotes"),
             RawStringStyle: Profile.Text("RawStringStyle"),
             HeredocStyle: Profile.Text("HeredocStyle"),
+            SemicolonInsertion: Profile.Text("SemicolonInsertion"),
             NestedComments: Profile.Flag("NestedComments"),
             CommentNeedsBoundary: Profile.Flag("CommentNeedsBoundary"),
             CharacterLiterals: Profile.Flag("CharacterLiterals"),
@@ -112,7 +114,9 @@ impl<'a> Scanner<'a> {
 
     fn Consume(&mut self, Count: usize, Kind: CharacterKind) {
         for _ in 0..Count {
-            let Some(Character) = self.Peek(0) else { return };
+            let Some(Character) = self.Peek(0) else {
+                return
+            };
             self.Position += 1;
             if Character == '\n' {
                 self.Current.EndsInText = Kind == CharacterKind::Text;
@@ -142,7 +146,11 @@ impl<'a> Scanner<'a> {
                 self.Consume(Close.chars().count(), CharacterKind::Text);
                 return;
             }
-            let Width = if Escapes && self.Peek(0) == Some('\\') { 2 } else { 1 };
+            let Width = if Escapes && self.Peek(0) == Some('\\') {
+                2
+            } else {
+                1
+            };
             self.Consume(Width, CharacterKind::Text);
         }
     }
@@ -177,7 +185,11 @@ impl<'a> Scanner<'a> {
                 self.Interpolations.push(0);
                 return;
             }
-            let Width = if self.Peek(0) == Some('\\') { 2 } else { 1 };
+            let Width = if self.Peek(0) == Some('\\') {
+                2
+            } else {
+                1
+            };
             self.Consume(Width, CharacterKind::Text);
         }
     }
@@ -188,7 +200,9 @@ impl<'a> Scanner<'a> {
 
     fn Step(&mut self) {
         let Rules = self.Rules;
-        let Some(Character) = self.Peek(0) else { return };
+        let Some(Character) = self.Peek(0) else {
+            return
+        };
         if Character == '\n' && !self.Heredocs.is_empty() {
             self.ScanHeredocs();
             return;
@@ -266,7 +280,11 @@ impl<'a> Scanner<'a> {
                 }
                 (_, Some(Depth)) => {
                     if let Some(Top) = self.Interpolations.last_mut() {
-                        *Top = if Character == '{' { Depth + 1 } else { Depth - 1 };
+                        *Top = if Character == '{' {
+                            Depth + 1
+                        } else {
+                            Depth - 1
+                        };
                     }
                 }
                 _ => {}
@@ -287,7 +305,9 @@ impl<'a> Scanner<'a> {
     }
 
     fn ClosesOnLine(&self, Quote: &str) -> bool {
-        let Some(Closing) = Quote.chars().next() else { return false };
+        let Some(Closing) = Quote.chars().next() else {
+            return false
+        };
         let mut Offset = 1;
         while let Some(Character) = self.Peek(Offset) {
             if Character == '\\' {
@@ -351,7 +371,9 @@ impl<'a> Scanner<'a> {
 
     fn ScanRawString(&mut self) -> bool {
         let Rules = self.Rules;
-        let Some(Character) = self.Peek(0) else { return false };
+        let Some(Character) = self.Peek(0) else {
+            return false
+        };
         match Rules.RawStringStyle.as_str() {
             "Rust" => {
                 if Character != 'r' {
@@ -402,7 +424,9 @@ impl<'a> Scanner<'a> {
                 true
             }
             "CSharp" => {
-                let Some(Prefix) = ["$@\"", "@$\"", "@\""].into_iter().find(|Prefix| self.Matches(Prefix)) else { return false };
+                let Some(Prefix) = ["$@\"", "@$\"", "@\""].into_iter().find(|Prefix| self.Matches(Prefix)) else {
+                    return false
+                };
                 self.Consume(Prefix.len(), CharacterKind::Text);
                 while self.Position < self.Characters.len() {
                     if self.Matches("\"\"") {

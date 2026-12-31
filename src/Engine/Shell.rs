@@ -1,5 +1,7 @@
-use crate::Layout::{CodeView, FormatOptions, IndentLevel, OutputLine};
-use crate::Lexer::{CharacterKind, Scan, SourceLine, SyntaxRules};
+use crate::Configuration::Options::FormatOptions;
+use crate::Lexing::Scanner::{CharacterKind, Scan, SourceLine, SyntaxRules};
+use crate::Pipeline::Finalize::OutputLine;
+use crate::Support::Text::{CodeView, IndentLevel};
 
 #[derive(Clone, Copy, PartialEq)]
 enum BlockKind {
@@ -117,10 +119,7 @@ fn PlaceTokens(Tokens: &[String], Stack: &mut Vec<Frame>, Inherited: usize) -> u
             }
             _ => {}
         }
-        Command = matches!(
-            Token.as_str(),
-            ";" | ";;" | "&" | "&&" | "|" | "||" | "(" | ")" | ";&" | ";;&" | "then" | "do" | "else" | "{" | "!" | "if" | "elif" | "while" | "until"
-        );
+        Command = matches!(Token.as_str(), ";" | ";;" | "&" | "&&" | "|" | "||" | "(" | ")" | ";&" | ";;&" | "then" | "do" | "else" | "{" | "!" | "if" | "elif" | "while" | "until");
     }
     Level
 }

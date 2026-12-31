@@ -43,6 +43,20 @@ impl JsonValue {
         }
     }
 
+    pub fn Describe(&self) -> String {
+        match self {
+            JsonValue::Null => "null".to_string(),
+            JsonValue::Boolean(Value) => Value.to_string(),
+            JsonValue::Number(Value) => Value.to_string(),
+            JsonValue::Text(Value) => format!("\"{}\"", Value.replace('\\', "\\\\").replace('"', "\\\"")),
+            JsonValue::Array(Values) => format!("[{}]", Values.iter().map(JsonValue::Describe).collect::<Vec<String>>().join(", ")),
+            JsonValue::Object(Entries) => {
+                let Parts: Vec<String> = Entries.iter().map(|(Name, Value)| format!("\"{Name}\": {}", Value.Describe())).collect();
+                format!("{{{}}}", Parts.join(", "))
+            }
+        }
+    }
+
     pub fn AsList(&self) -> &[JsonValue] {
         match self {
             JsonValue::Array(Values) => Values,
