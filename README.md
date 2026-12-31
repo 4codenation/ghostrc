@@ -114,7 +114,7 @@ The executable is written to `target/release/ghostrc` (`target/release/ghostrc.e
 
 ## Releases and packages
 
-Version tags matching `v*` run the release workflow. It validates the tag against `Cargo.toml`, checks and packages the crate, publishes it to crates.io, and creates a GitHub Release with Linux, macOS, and Windows binaries. Repository maintainers must configure the `CARGO_REGISTRY_TOKEN` repository Actions secret with a crates.io publish token before publishing a new version.
+Before a new release, update `version` in `Cargo.toml` to a version that has not already been published, commit the change, and push a matching version tag such as `v0.3.0`. Version tags matching `v*` run the release workflow. It validates the tag against `Cargo.toml`, checks and packages the crate, publishes it to crates.io, and creates a GitHub Release with Linux, macOS, and Windows binaries. Repository maintainers must configure the `CARGO_REGISTRY_TOKEN` repository Actions secret with a crates.io publish token before publishing a new version.
 
 Install the crate from crates.io with `cargo install ghostrc`, or download a prebuilt archive from the [GitHub Releases](https://github.com/MatrixTM26/ghostrc/releases) page.
 
