@@ -1,8 +1,12 @@
 [package]
-name = "GhostFormatter"
+name = "ghostrc"
 version = "0.2.0"
 edition = "2021"
-description = "All In One Code Formatter"
+description = "All In One Code Formatter Configured By .ghostrc"
+license = "MIT"
+readme = "README.md"
+keywords = ["formatter", "cli", "beautifier", "code-style", "termux"]
+categories = ["command-line-utilities", "development-tools"]
 
 [dependencies]
 

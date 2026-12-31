@@ -1,7 +1,7 @@
-GhostFormatter - All In One Code Formatter
+ghostrc - All In One Code Formatter
 
 Usage:
-    GhostFormatter [Options] [Files Or Directories]
+    ghostrc [Options] [Files Or Directories]
 
 Targets:
     -target-file <Files>          Format Specific Files, Separated By Comma

@@ -32,7 +32,7 @@ pub fn Run(Values: Vec<String>) -> i32 {
 fn Execute(Parsed: &Arguments) -> Result<i32, String> {
     match Parsed.Command {
         Command::Help => Emit(HelpText).map(|_| 0),
-        Command::Version => Emit(&format!("GhostFormatter {}\n", env!("CARGO_PKG_VERSION"))).map(|_| 0),
+        Command::Version => Emit(&format!("ghostrc {}\n", env!("CARGO_PKG_VERSION"))).map(|_| 0),
         Command::ListSupported => ListSupported(Parsed),
         Command::InitializeConfiguration => InitializeConfiguration(Parsed),
         Command::PrintConfiguration => PrintConfiguration(Parsed),

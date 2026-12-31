@@ -4,7 +4,7 @@ use std::path::{Component, Path, PathBuf};
 pub fn WriteAtomically(Location: &Path, Content: &str) -> std::io::Result<()> {
     let Target: PathBuf = fs::canonicalize(Location)?;
     let mut Name = Target.file_name().map(|Value| Value.to_os_string()).unwrap_or_default();
-    Name.push(".GhostFormatterTemporary");
+    Name.push(".ghostrcTemporary");
     let Temporary = Target.with_file_name(Name);
     let Permissions = fs::metadata(&Target)?.permissions();
     let Replaced = fs::write(&Temporary, Content)
