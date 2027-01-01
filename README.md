@@ -118,6 +118,28 @@ Before a new release, update `version` in `Cargo.toml` to a version that has not
 
 Install the crate from crates.io with `cargo install ghostrc`, or download a prebuilt archive from the [GitHub Releases](https://github.com/MatrixTM26/ghostrc/releases) page.
 
+### Docker / GitHub Container Registry
+
+Every version tag also builds and publishes a multi-platform image (`linux/amd64` and `linux/arm64`) to GitHub Container Registry:
+
+```sh
+docker pull ghcr.io/matrixtm26/ghostrc:latest
+```
+
+Preview files in the current directory by mounting it at `/workspace`:
+
+```sh
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -v "$PWD:/workspace" \
+  ghcr.io/matrixtm26/ghostrc:latest \
+  -target-dir src -diff
+```
+
+Use the same pattern with `-check`, `-copy`, or `-overwrite` to select another output mode. `-overwrite` changes files in the mounted directory, so review a preview first and ensure the mount is writable. The image runs as a non-root user by default; `--user` lets it write files using the host user's UID and GID. Pin a version tag such as `:0.3.0` instead of `:latest` for reproducible builds.
+
+The first published GHCR package may be private by default. To make the image publicly pullable, open the `ghostrc` package settings under the GitHub account's Packages and change package visibility to **Public**.
+
 ## Development
 
 Run the checks used by continuous integration:
