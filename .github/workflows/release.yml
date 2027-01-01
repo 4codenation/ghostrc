@@ -136,7 +136,7 @@ jobs:
 
             - name: Generate container tags and labels
               id: metadata
-              uses: docker/metadata-action@v5
+              uses: docker/metadata-action@v6
               with:
                   images: ghcr.io/matrixtm26/ghostrc
                   tags: |
